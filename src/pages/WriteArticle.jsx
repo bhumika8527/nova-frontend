@@ -1,5 +1,16 @@
 import { Edit, Sparkle } from 'lucide-react'
 import React, { useState } from 'react'
+import axios from 'axios';
+import { useAuth } from '@clerk/clerk-react';
+import toast from 'react-hot-toast';
+import Markdown from 'react-markdown';
+
+
+axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
+
+
+console.log('VITE_BASE_URL:', import.meta.env.VITE_BASE_URL);
+console.log('Axios BaseURL:', axios.defaults.baseURL);
 
 const WriteArticle = () => {
 
@@ -15,10 +26,37 @@ const WriteArticle = () => {
     }
   ]
 
+
+
    const [selectedLength, setSelectedLength] = useState(articleLength[0])
    const [input , setInput] = useState(' ')
+   const [loading ,setLoading] = useState(false)
+   const [content ,setContent] = useState('')
+   const {getToken} = useAuth();
+
+
+
    const onSubmitHandler= async (e)=>{
     e.preventDefault();
+    try{
+      setLoading(true)
+      const prompt = `Write an article about ${input} in ${selectedLength.text}`
+      const {data} = await axios.post('/api/ai/generate-article' , {prompt , length:selectedLength.length} ,{
+        headers:{Authorization : `Bearer ${await getToken()}`}
+      } )
+
+      if(data.success){
+        setContent(data.content)
+      }
+      else{
+        toast.error(data.message)
+      }
+    }catch (error) {
+  console.error("Generate article error:", error);
+  toast.error(error.response?.data?.message || error.message || "Something went wrong");
+}
+
+    setLoading(false)
    }
 
   return (
@@ -47,9 +85,11 @@ const WriteArticle = () => {
       ))}
     </div>
     <br/>
-     <button className='w-full flex justify-center items-center gap-2 bg-gradient-to-r from-[#226BFF] to-[#65ADFF] text-white px-4 py-2 mt-6 text-sm rounded-lg cursor-pointer mt-15'>
-      <Edit className='w-5'  />
-      Generate Article
+
+    {/*button */}
+     <button  disabled= {loading} className='w-full flex justify-center items-center gap-2 bg-gradient-to-r from-[#226BFF] to-[#65ADFF] text-white px-4 py-2 mt-6 text-sm rounded-lg cursor-pointer mt-15'>
+       {loading ? <span className='w-4 h-4 my-1 rounded-full border-2 border-t-transparent animation-spin'></span> :  <Edit className='w-5'  />}
+    
      </button>
      </form>
 
@@ -57,16 +97,35 @@ const WriteArticle = () => {
 
 <div className='w-full max-w-lg p-4 bg-white rounded-lg flex flex-col border border-gray-200 min-h-100 max-h-100'>
     <div className='flex items-center gap-3'>
-   <Edit className='w-5 h-5 text-[#4A7AFF]'/>
+
+      
+       <Edit className='w-5 h-5 text-[#4A7AFF]'/>
    <h1 className='text-xl font-semibold'>Genearted Article</h1>
+
     </div>
-    <div className='flex-1 flex-justify-center items-center'>
+
+
+    {!content ? (
+      <div className='flex-1 flex-justify-center items-center'>
       <div className='text-sm flex flex-col items-center gap-5 text-gray-400'>
    <Edit className='w-9 h-9 mt-30'/>
    <p>Enter a topic and click "Generate article" to get Started</p>
 
       </div>
     </div>
+
+    ) : (
+      <div className = 'mt-3 h-full overflow-y-scroll text-sm text-slate-600 '>
+       <div className='reset-tw'>
+       <Markdown>
+      {typeof content === "string" ? content : String(content)}
+    </Markdown>
+
+
+         </div>
+      </div>
+    )}
+    
 </div>
 
 

@@ -163,11 +163,11 @@ export const removeBackground = async (req, res) => {
   try {
      const userId = req.userId;
       const plan = req.plan;
-      const { image } = req.file;
+      const image  = req.file;
 
-    if (!prompt || prompt.trim() === "") {
-       return res.json({ success: false, message: "Prompt cannot be empty" });
-     }
+       if (!image) {
+      return res.json({ success: false, message: "No image uploaded" });
+    }
 
     if (plan !== "premium" ) {
        return res.json({ success: false, message: "This feautre is only available for Premium Subscriptions." });

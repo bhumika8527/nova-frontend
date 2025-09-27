@@ -9,9 +9,9 @@ const aiRouter = express.Router();
 aiRouter.post('/generate-article' ,auth, generateArticle)
 aiRouter.post('/generate-blog-title' ,auth, generateBlogTitle)
 aiRouter.post('/generate-image' ,auth, generateImage)
-aiRouter.post('/remove-image-background' , upload.single('image') ,auth, removeBackground)
-aiRouter.post('/remove-image-object' , upload.single('image') ,auth, removeObject)
-aiRouter.post('/resume-review' , upload.single('resume') ,auth, resumeReview)
+aiRouter.post('/remove-background' ,auth, upload.single('image'), removeBackground)
+aiRouter.post('/remove-object' , auth,upload.single('image') , removeObject)
+aiRouter.post('/resume-review' ,auth, upload.single('resume') , resumeReview)
 
 
 
