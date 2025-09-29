@@ -18,10 +18,10 @@
 
 //     const {user} = useUser();
 //     const { signOut, openUserProfile } = useClerk()
-   
+
 //   return (
 //     <div className={`w-60 bg-[#FFD6C9]  border-r border-gray-200 flex flex-col justify-between items-center max-sm:absolute top-14 bottom-0 ${sidebar ? 'translate-x-0' : 'max-sm:-translate-x-full'} transition-all duration-300 ease-in-out`}>
-    
+
 //     <div className='my-7 w-full'>
 //      <img src={user?.imageUrl} alt='' className='w-14 h-14 rounded-full mx-auto'/>
 
@@ -110,21 +110,21 @@ const Sidebar = ({ sidebar, setSidebar }) => {
           ))}
         </div>
       </div>
-    
-    <div className='w-full border-gray-200 p-4 px-7 flex items-center justify-betwwen'>
-      <div onClick={openUserProfile} className='flex gap-2 items-center cursor-pointer'>
-       <img src={user.imageUrl} className='w-8 rounded-full' alt='profile'/>
-       <div>
-        <h1 className='text-sm font-medium'>{user.fullName}</h1>
-        <p className='text-xs  text-gray-500'>
-        <Protect plan='premium' fallback ='Free'>Plan
-            Premium
-        </Protect>
-        </p>
-       </div>
+
+      <div className='w-full border-gray-200 p-4 px-7 flex items-center justify-betwwen'>
+        <div onClick={openUserProfile} className='flex gap-2 items-center cursor-pointer'>
+          <img src={user.imageUrl} className='w-8 rounded-full' alt='profile' />
+          <div>
+            <h1 className='text-sm font-medium'>{user.fullName}</h1>
+            <p className='text-xs  text-gray-500'>
+              <Protect plan='premium' fallback='Free'>Plan
+                Premium
+              </Protect>
+            </p>
+          </div>
+        </div>
+        <LogOut onClick={signOut} className='w-4.5 text-gray-400 hover:text-gray-700 transition cursor-pointer' />
       </div>
-      <LogOut onClick={signOut} className='w-4.5 text-gray-400 hover:text-gray-700 transition cursor-pointer'/>
-    </div>
 
 
 

@@ -17,7 +17,7 @@ const Navbar = () => {
         className="w-24 sm:w-28 cursor-pointer"
         onClick={() => navigate('/')}
       />
-     
+
       {/* Right Section */}
       {user ? (
         <UserButton />

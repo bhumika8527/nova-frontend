@@ -4,6 +4,7 @@ import { auth } from "../middlewares/auth.js";
 import { upload } from "../configs/multer.js";
 
 
+
 const aiRouter = express.Router();
 
 aiRouter.post('/generate-article' ,auth, generateArticle)

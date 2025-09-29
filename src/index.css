@@ -4,23 +4,26 @@
 
 
 * {
-    font-family: "Outfit", sans-serif;
+  font-family: "Outfit", sans-serif;
 }
 
 body {
   margin: 0;
   background: url('/src/assets/gradientBackground.png') no-repeat center center fixed;
-  background-size: cover; /* Stretches to cover full screen */
+  background-size: cover;
+  /* Stretches to cover full screen */
 }
 
 
-:root{
-    --color-primary: #5044E5;
+:root {
+  --color-primary: #5044E5;
 }
-.reset-tw, .reset-tw *{
+
+.reset-tw,
+.reset-tw * {
   all: revert !important;
 }
 
-.cl-drawerRoot{
+.cl-drawerRoot {
   z-index: 500;
 }
